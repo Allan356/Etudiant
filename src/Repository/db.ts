@@ -12,5 +12,5 @@ export const pool = new Pool({
 });
 
 pool.connect()
-    .then(() => console.log("Connexion PostgreSQL réussie"))
-    .catch((error) => console.error("Erreur PostgreSQL :", error));
+    .then(() => console.log("Connexion réussie"))
+    .catch((error) => console.error("Erreur :", error));

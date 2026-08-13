@@ -1,8 +1,7 @@
 import express, { type Request,type Response,type Express, response } from 'express';
 import dotenv from 'dotenv';
-import { pool } from './db';
-import { Etudiant } from './types';
-import { error } from 'node:console';
+import { pool } from '../Repository/db';
+
 
 dotenv.config();
 
@@ -93,5 +92,5 @@ app.delete("/etudiants/:id", async (req: Request, res: Response) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`Serveur démarré sur http://localhost:${PORT}`);
+  console.log(`http://localhost:${PORT}`);
 })
