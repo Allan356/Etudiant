@@ -1,0 +1,112 @@
+import express, { type Request,type Response,type Express, } from 'express';
+import dotenv from 'dotenv';
+import EtudiantService from '../Service/EtudiantService';
+
+
+
+dotenv.config();
+
+const app :Express = express();
+app.use(express.json());
+const PORT = process.env.PORT || 3000 ;
+
+const service = new EtudiantService();
+
+app.get("/etudiants", (req: Request, res: Response) => {
+    service.findAll()
+        .then(result => {
+            res.status(200).json(result);
+        })
+        .catch(error => {
+            console.error(error);
+            res.status(500).json({
+                message: "Erreur serveur"
+            });
+        });
+});
+
+app.get("/etudiants/:id",  (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+
+    service.findById(id)
+        .then(result => {
+            res.status(200).json(result);
+        })
+        .catch(error => {
+            console.error(error);
+            res.status(500).json({
+                message: "Erreur serveur"
+            });
+        });
+
+});
+
+app.post("/etudiants", (req: Request, res: Response) => {
+    const { first_name, last_name, age } = req.body;
+
+    service.create(first_name,last_name,age)
+        .then(result => {
+            res.status(200).json(result);
+        })
+        .catch(error => {
+            console.error(error);
+            res.status(500).json({
+                message: "Erreur serveur"
+            });
+        });
+});
+
+app.put("/etudiants/:id", async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+    const { first_name, last_name, age } = req.body;
+
+    service.update(id,first_name,last_name,age)
+        .then(result => {
+            res.status(200).json(result);
+        })
+        .catch(error => {
+            console.error(error);
+            res.status(500).json({
+                message:"Erreur serveur"
+            });
+        });;
+
+});
+
+app.patch("/etudiants/:id", (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+    const { first_name, last_name, age } = req.body;
+
+    service.patch(id,first_name,last_name,age)
+        .then(result => {
+            res.status(200).json(result);
+        })
+        .catch(error => {
+            console.error(error);
+            res.status(500).json({
+                message:"Erreur serveur"
+            });
+        })
+    });
+
+app.delete("/etudiants/:id", (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+
+    service.delete(id)
+        .then(result => {
+            res.status(200).json({
+                message: "Étudiant supprimé",
+                etudiant: result
+            });
+        })
+        .catch(error => {
+            console.error(error);
+            res.status(500).json({
+                message: "Erreur serveur"
+            });
+        });
+})
+
+app.listen(PORT, () => {
+  console.log(`http://localhost:${PORT}`);
+})
