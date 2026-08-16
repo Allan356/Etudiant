@@ -1,7 +1,6 @@
 import {Request,Response,NextFunction} from "express";
 import jwt from "jsonwebtoken";
 
-const secret=process.env.JWT_SECRET||"secret";
 const EtudiantsAuth = (req: Request, res: Response,next:NextFunction) => {
 
 	const authorization=req.headers.authorization;
@@ -11,9 +10,8 @@ const EtudiantsAuth = (req: Request, res: Response,next:NextFunction) => {
 		});
 	}
 
-	const token=authorization.split(" ")[1];
 	try{
-		jwt.verify(token,secret);
+		jwt.verify(authorization.split("")[1],"secret");
 		next();
 	}catch(error){
 		res.status(403).json({

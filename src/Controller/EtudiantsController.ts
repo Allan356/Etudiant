@@ -1,6 +1,7 @@
 import express, { type Request,type Response,type Express, } from 'express';
 import dotenv from 'dotenv';
 import EtudiantService from '../Service/EtudiantService';
+import jwt from "jsonwebtoken";
 
 
 
@@ -110,3 +111,14 @@ app.delete("/etudiants/:id", (req: Request, res: Response) => {
 app.listen(PORT, () => {
   console.log(`http://localhost:${PORT}`);
 })
+
+app.post ("/login",(req:Request,res:Response) => {
+	const username=req.body.username;
+	const password=req.body.password;
+	if (username === "admin" && password === "1234"){
+		const token = jwt.sign({username},"secret");
+		res.json({token:token});
+	} else {
+		res.status(403).json({message: "Accès interdit"});
+	}
+});
