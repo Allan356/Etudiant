@@ -2,6 +2,7 @@ import express, { type Request,type Response,type Express, } from 'express';
 import dotenv from 'dotenv';
 import EtudiantService from '../Service/EtudiantService';
 import jwt from "jsonwebtoken";
+import EtudiantAuth from "../Auth/EtudiantAuth";
 
 
 
@@ -13,7 +14,7 @@ const PORT = process.env.PORT || 3000 ;
 
 const service = new EtudiantService();
 
-app.get("/etudiants", (req: Request, res: Response) => {
+app.get("/etudiants",EtudiantAuth, (req: Request, res: Response) => {
     service.findAll()
         .then(result => {
             res.status(200).json(result);
@@ -26,7 +27,7 @@ app.get("/etudiants", (req: Request, res: Response) => {
         });
 });
 
-app.get("/etudiants/:id",  (req: Request, res: Response) => {
+app.get("/etudiants/:id",EtudiantAuth,  (req: Request, res: Response) => {
     const id = Number(req.params.id);
 
     service.findById(id)
@@ -42,7 +43,7 @@ app.get("/etudiants/:id",  (req: Request, res: Response) => {
 
 });
 
-app.post("/etudiants", (req: Request, res: Response) => {
+app.post("/etudiants",EtudiantAuth, (req: Request, res: Response) => {
     const { first_name, last_name, age } = req.body;
 
     service.create(first_name,last_name,age)
@@ -57,7 +58,7 @@ app.post("/etudiants", (req: Request, res: Response) => {
         });
 });
 
-app.put("/etudiants/:id", async (req: Request, res: Response) => {
+app.put("/etudiants/:id", EtudiantAuth, (req: Request, res: Response) => {
     const id = Number(req.params.id);
     const { first_name, last_name, age } = req.body;
 
@@ -74,7 +75,7 @@ app.put("/etudiants/:id", async (req: Request, res: Response) => {
 
 });
 
-app.patch("/etudiants/:id", (req: Request, res: Response) => {
+app.patch("/etudiants/:id",EtudiantAuth, (req: Request, res: Response) => {
     const id = Number(req.params.id);
     const { first_name, last_name, age } = req.body;
 
@@ -90,7 +91,7 @@ app.patch("/etudiants/:id", (req: Request, res: Response) => {
         })
     });
 
-app.delete("/etudiants/:id", (req: Request, res: Response) => {
+app.delete("/etudiants/:id",EtudiantAuth, (req: Request, res: Response) => {
     const id = Number(req.params.id);
 
     service.delete(id)
@@ -115,7 +116,7 @@ app.listen(PORT, () => {
 app.post ("/login",(req:Request,res:Response) => {
 	const username=req.body.username;
 	const password=req.body.password;
-	if (username === "admin" && password === "1234"){
+	if (username === "Jean" && password === "1234"){
 		const token = jwt.sign({username},"secret");
 		res.json({token:token});
 	} else {
